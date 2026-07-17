@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DICK COIN | 迪克币先锋控制台</title>
+  <link rel="stylesheet" href="index.css">
+  <!-- CDN 引入 Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- 终端扫描线与噪点遮罩 -->
+  <div class="terminal-grid-overlay"></div>
+
+  <!-- 头部栏 -->
+  <header class="cyber-header">
+    <div class="header-logo font-mono">SYS_OVERRIDE // $DICK</div>
+    <div class="system-time font-mono">SYS_TIME: <span id="clock">00:00:00</span></div>
+    <button id="connect-btn" class="glitch-btn">[CONNECT_WALLET]</button>
+  </header>
+
+  <!-- 主容器 -->
+  <main class="cyber-container">
+    
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-left">
+        <h1 class="glitch-title" data-text="DICK COIN SYSTEM OVERRIDE">DICK COIN SYSTEM OVERRIDE</h1>
+        <p class="hero-sub font-mono">>>> 一款拒绝虚伪、极具前卫冲击力与反叛精神的 Web3 顶级模因币。系统已成功入侵你的财务常识。准备好参与这场不受规训的数字狂欢了吗？</p>
+        <div class="cta-group">
+          <button class="action-btn buy-btn" onclick="document.getElementById('buy-guide').scrollIntoView({behavior:'smooth'})">BUY_SOL_$DICK</button>
+          <a href="https://example.com" target="_blank" class="action-btn log-btn">WHITE_PAPER.LOG</a>
+        </div>
+        <div class="ticker-box font-mono">
+          <span class="ticker-label">EST_PRICE:</span>
+          <span id="price-value" class="neon-text">$0.04269</span>
+        </div>
+      </div>
+      <!-- 旋转金币挂载点 -->
+      <div class="hero-right" id="coin-container">
+        <canvas id="coin-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- 01 // SECURE_ORIGIN_STORY.LOG -->
+    <section class="cyber-section log-border">
+      <h2 class="section-title">01 // SECURE_ORIGIN_STORY.LOG</h2>
+      <div class="log-content font-mono">
+        <p>迪克币不是你的普通资产。它诞生于一千次枯燥项目的骨灰之中。我们抛弃了常规的 SaaS 浅米色、ghost-card 和侧边装饰条。它的出现本身就是为了对死板的财务设计进行全方位的反叛与越权。</p>
+        <p>持币者不是韭菜，而是艺术与幽默的骇客节点。这是一个由完全透明的社区驱动的代币。欢迎来到这场数字反乌托邦狂欢。</p>
+      </div>
+    </section>
+
+    <!-- 02 // TOKENOMICS_CONFIG.CFG -->
+    <section class="cyber-section">
+      <h2 class="section-title">02 // TOKENOMICS_CONFIG.CFG</h2>
+      <div class="grid-table font-mono">
+        <div class="grid-row header">
+          <div>METRIC</div>
+          <div>ALLOCATION</div>
+          <div>STATUS</div>
+        </div>
+        <div class="grid-row">
+          <div>TOTAL SUPPLY</div>
+          <div>1,000,000,000 $DICK</div>
+          <div>LOCKED</div>
+        </div>
+        <div class="grid-row">
+          <div>LIQUIDITY POOL</div>
+          <div>90.00% (900,000,000)</div>
+          <div>BURNED</div>
+        </div>
+        <div class="grid-row">
+          <div>COMMUNITY AIRDROP</div>
+          <div>10.00% (100,000,000)</div>
+          <div>DISTRIBUTING</div>
+        </div>
+        <div class="grid-row">
+          <div>TRANSACTION TAX</div>
+          <div>0% TAX</div>
+          <div>FREE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // STAGE_INTRUSION_FLOW.BAT -->
+    <section id="buy-guide" class="cyber-section buy-section">
+      <h2 class="section-title">03 // STAGE_INTRUSION_FLOW.BAT</h2>
+      <div class="buy-flow-container">
+        <!-- 步骤切换节点 -->
+        <div class="nodes-sidebar">
+          <button class="buy-node active">[NODE_01: WALLET]</button>
+          <button class="buy-node">[NODE_02: ASSETS]</button>
+          <button class="buy-node">[NODE_03: DEX]</button>
+          <button class="buy-node">[NODE_04: SWAP]</button>
+        </div>
+        <!-- 步骤详情展示 -->
+        <div class="instruction-display font-mono">
+          <div class="node-instruction" style="display: block;">
+            <p class="neon-blue">>>> [钱包接入]：</p>
+            <p>下载并配置 MetaMask 或 Phantom 浏览器插件。创建一个去中心化钱包并妥善保管好你的助记词，千万不要透露给外界。</p>
+          </div>
+          <div class="node-instruction" style="display: none;">
+            <p class="neon-blue">>>> [准备资金]：</p>
+            <p>从中心化交易所购买 SOL 或 ETH，然后充值到你刚才创建的去中心化钱包中，预留少许作为链上 Gas 费。</p>
+          </div>
+          <div class="node-instruction" style="display: none;">
+            <p class="neon-blue">>>> [接入 DEX]：</p>
+            <p>点击本网页右上角的 [CONNECT_WALLET] 链接钱包，或访问 Jupiter/Raydium/Uniswap 兑换所并准备交易。</p>
+          </div>
+          <div class="node-instruction" style="display: none;">
+            <p class="neon-blue">>>> [执行 Swap]：</p>
+            <p>在兑换输入框中填入你想要购买的数量，设置合适的滑点，确认兑换。恭喜，你已成功入侵 $DICK 节点！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 引入逻辑脚本 -->
+  <script type="module" src="coin-3d.js"></script>
+  <script type="module" src="main.js"></script>
+  <script>
+    // 简单的时钟逻辑
+    function runClock() {
+      const span = document.getElementById('clock');
+      if (span) {
+        const now = new Date();
+        span.textContent = now.toTimeString().split(' ')[0];
+      }
+    }
+    setInterval(runClock, 1000);
+    runClock();
+  </script>
+</body>
+</html>

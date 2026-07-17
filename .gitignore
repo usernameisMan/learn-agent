@@ -1,0 +1,5 @@
+node_modules
+.env
+milvus
+.DS_store
+test_skill

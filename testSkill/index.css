@@ -1,0 +1,449 @@
+/* ==========================================
+   DICK COIN CYBERPUNK CSS SPECIFICATION
+   ========================================== */
+
+:root {
+  --bg-dark: oklch(12% 0.06 280);
+  --surface-dark: oklch(18% 0.07 280);
+  --ink-core: oklch(97% 0.01 280);
+  --ink-muted: oklch(70% 0.04 280);
+  --magenta: oklch(68% 0.28 335);
+  --cyan: oklch(78% 0.22 195);
+  --warning-red: oklch(65% 0.25 25);
+  --neon-shadow-magenta: 0 0 10px oklch(68% 0.28 335 / 0.5), 0 0 20px oklch(68% 0.28 335 / 0.2);
+  --neon-shadow-cyan: 0 0 10px oklch(78% 0.22 195 / 0.5), 0 0 20px oklch(78% 0.22 195 / 0.2);
+}
+
+/* 基础重置与排版 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--ink-core);
+  font-family: Consolas, Monaco, "Courier New", monospace;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.font-mono {
+  font-family: Consolas, Monaco, "Courier New", monospace;
+}
+
+/* CRT 扫描线与全屏偏色网格层 */
+.terminal-grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 36, 0.01), rgba(0, 0, 255, 0.04));
+  background-size: 100% 4px, 6px 100%;
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* 头部 Header */
+.cyber-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  border-bottom: 2px solid var(--surface-dark);
+  position: relative;
+  z-index: 10;
+}
+
+.header-logo {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--cyan);
+  text-shadow: var(--neon-shadow-cyan);
+}
+
+.system-time {
+  color: var(--ink-muted);
+}
+
+/* 故障风格按钮 */
+.glitch-btn {
+  background: transparent;
+  border: 1px solid var(--magenta);
+  color: var(--magenta);
+  padding: 10px 20px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: var(--neon-shadow-magenta);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glitch-btn:hover {
+  background-color: var(--magenta);
+  color: var(--bg-dark);
+  box-shadow: 0 0 15px var(--magenta);
+}
+
+/* 页面主布局 */
+.cyber-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* HERO SECTION */
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  min-height: 65vh;
+}
+
+.hero-left {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero-right {
+  flex: 0.8;
+  height: 450px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#coin-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 故障效果主标题 */
+.glitch-title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.025em; /* 限制在 -0.02 到 -0.03em 之间 */
+  text-wrap: balance;
+  color: var(--ink-core);
+  position: relative;
+  text-shadow: 0.05em 0 0 var(--magenta), -0.05em -0.025em 0 var(--cyan);
+  animation: rgb-split-glitch 2.5s infinite;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  max-width: 65ch;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.cta-group {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+.action-btn {
+  background: transparent;
+  border: 1px solid var(--ink-core);
+  color: var(--ink-core);
+  padding: 14px 28px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.buy-btn {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: var(--neon-shadow-cyan);
+}
+
+.buy-btn:hover {
+  background-color: var(--cyan);
+  color: var(--bg-dark);
+  box-shadow: 0 0 20px var(--cyan);
+}
+
+.log-btn {
+  border-color: var(--warning-red);
+  color: var(--warning-red);
+}
+
+.log-btn:hover {
+  background-color: var(--warning-red);
+  color: var(--ink-core);
+  box-shadow: 0 0 20px var(--warning-red);
+}
+
+/* 币价浮动框 */
+.ticker-box {
+  background-color: var(--surface-dark);
+  padding: 12px 24px;
+  border: 1px solid var(--cyan);
+  box-shadow: var(--neon-shadow-cyan);
+  display: inline-flex;
+  gap: 15px;
+  font-size: 1.1rem;
+}
+
+.ticker-label {
+  color: var(--ink-muted);
+}
+
+.neon-text {
+  color: var(--cyan);
+  text-shadow: var(--neon-shadow-cyan);
+}
+
+/* SECTION 基础样式 */
+.cyber-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--magenta);
+  text-shadow: var(--neon-shadow-magenta);
+  margin: 0;
+}
+
+/* 故事板块带发光边框 */
+.log-border {
+  border: 1px solid var(--magenta);
+  box-shadow: var(--neon-shadow-magenta);
+  padding: 30px;
+}
+
+.log-content {
+  color: var(--ink-core);
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.log-content p {
+  margin: 0;
+}
+
+/* 代币分配表格 */
+.grid-table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--cyan);
+  box-shadow: var(--neon-shadow-cyan);
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr 1fr;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--surface-dark);
+}
+
+.grid-row.header {
+  background-color: var(--surface-dark);
+  border-bottom: 2px solid var(--cyan);
+  color: var(--cyan);
+  font-weight: bold;
+}
+
+.grid-row:last-child {
+  border-bottom: none;
+}
+
+/* 购买指南模块 */
+.buy-flow-container {
+  display: flex;
+  gap: 40px;
+  border: 1px solid var(--magenta);
+  box-shadow: var(--neon-shadow-magenta);
+  padding: 30px;
+  background-color: var(--surface-dark);
+}
+
+.nodes-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 0.8;
+}
+
+.buy-node {
+  background: transparent;
+  border: 1px solid var(--ink-muted);
+  color: var(--ink-muted);
+  padding: 15px 20px;
+  font-family: inherit;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.buy-node.active {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: var(--neon-shadow-cyan);
+}
+
+.instruction-display {
+  flex: 1.2;
+  border-left: 2px solid var(--surface-dark);
+  padding-left: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.node-instruction {
+  width: 100%;
+}
+
+.neon-blue {
+  color: var(--cyan);
+  font-weight: bold;
+  margin-top: 0;
+}
+
+/* WebGL Fallback 二维硬币 CSS 动画旋转 */
+.css-coin-fallback {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--magenta) 0%, var(--surface-dark) 80%);
+  border: 4px solid var(--cyan);
+  box-shadow: var(--neon-shadow-cyan);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  animation: fallback-rotate 4s linear infinite;
+  user-select: none;
+}
+
+.fallback-inner {
+  text-shadow: var(--neon-shadow-cyan);
+  color: var(--ink-core);
+}
+
+/* 关键帧动画定义 */
+@keyframes fallback-rotate {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes rgb-split-glitch {
+  0%, 94%, 100% { 
+    text-shadow: 0.03em 0 0 var(--magenta), -0.03em -0.015em 0 var(--cyan); 
+  }
+  95% { 
+    text-shadow: -0.06em -0.04em 0 var(--magenta), 0.04em 0.04em 0 var(--cyan); 
+  }
+  97% { 
+    text-shadow: 0.04em 0.06em 0 var(--magenta), -0.06em -0.03em 0 var(--cyan); 
+  }
+}
+
+/* 响应式媒体查询适配 */
+@media (max-width: 900px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+    padding-top: 20px;
+  }
+
+  .hero-left {
+    align-items: center;
+  }
+
+  .hero-right {
+    height: 350px;
+    width: 350px;
+  }
+
+  .cta-group {
+    justify-content: center;
+  }
+
+  .buy-flow-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .instruction-display {
+    border-left: none;
+    padding-left: 0;
+    border-top: 2px solid var(--surface-dark);
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cyber-header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .cta-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .grid-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .grid-row.header {
+    display: none; /* 移动端单栏省略表头 */
+  }
+
+  .hero-right {
+    height: 280px;
+    width: 280px;
+  }
+}
+
+/* 针对系统设置“减弱动态效果”的适配 */
+@media (prefers-reduced-motion: reduce) {
+  .glitch-title {
+    animation: none !important;
+  }
+  .css-coin-fallback {
+    animation: none !important;
+  }
+}
